@@ -38,7 +38,23 @@ export interface Image {
   blurHeight: number
 }
 
-export const assets = new Map<string, string>()
+class TrackedMap<K, V> extends Map<K, V> {
+  constructor() {
+    super()
+    console.log("TrackedMap constructor") // !!!output twice
+    console.trace()
+  }
+   set(key: K, value: V): this {
+    console.log("TrackedMap set", key, value)
+    return super.set(key, value)
+  }
+  get(key: K) {
+    console.log("TrackedMap get", key)
+    return super.get(key)
+  }
+}
+
+export const assets = new TrackedMap<string, string>()
 
 // https://github.com/sindresorhus/is-absolute-url/blob/main/index.js
 const ABS_URL_RE = /^[a-zA-Z][a-zA-Z\d+\-.]*?:/
